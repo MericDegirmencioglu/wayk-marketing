@@ -1,9 +1,238 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Moved to Wakly</title>
-<link rel="canonical" href="https://mericdegirmencioglu.github.io/wakly-marketing/">
-<meta http-equiv="refresh" content="0; url=https://mericdegirmencioglu.github.io/wakly-marketing/">
-<script>location.replace("https://mericdegirmencioglu.github.io/wakly-marketing/");</script>
-</head><body>
-This page has moved to <a href="https://mericdegirmencioglu.github.io/wakly-marketing/">Wakly</a>.
-</body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Wayk — Wake up to a real mission. No more snooze.</title>
+<meta name="description" content="Wayk replaces your alarm with a mission. Push-ups, photos, math — finish a quick task before the alarm goes silent. Beat snooze, build streaks, win every morning.">
+<meta property="og:title" content="Wayk — Wake up to a real mission">
+<meta property="og:description" content="No snooze, no shortcuts. Complete a quick mission to silence your alarm.">
+<meta property="og:image" content="hero.png">
+<link rel="icon" href="logo.png">
+<style>
+:root {
+  --cream-1: #F8F1E3;
+  --cream-2: #EDE2CA;
+  --cream-3: #E4D7BA;
+  --ink: #1C1C24;
+  --muted: #5A5A65;
+  --accent: #F0712F;
+  --accent-2: #E55A1A;
+  --shadow: 0 24px 60px -16px rgba(50, 30, 10, .25);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  background: linear-gradient(180deg, var(--cream-1) 0%, var(--cream-3) 100%);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+/* Top-left sun rays */
+body::before {
+  content: '';
+  position: fixed; top: -200px; left: -200px;
+  width: 900px; height: 900px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,220,150,.55) 0%, rgba(255,220,150,0) 60%);
+  pointer-events: none; z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed; top: -100px; left: -100px;
+  width: 1400px; height: 1400px;
+  background:
+    linear-gradient(140deg, rgba(255,236,180,.18) 0 8%, transparent 10%, transparent 18%, rgba(255,236,180,.13) 20% 25%, transparent 28%, transparent 36%, rgba(255,236,180,.10) 38% 44%, transparent 46%);
+  pointer-events: none; z-index: 0;
+  filter: blur(2px);
+}
+.wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+header { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 22px; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 6px 16px rgba(0,0,0,.12); }
+nav a { color: var(--ink); text-decoration: none; margin-left: 28px; font-weight: 500; opacity: .82; }
+nav a:hover { opacity: 1; color: var(--accent); }
+
+.hero { padding: 80px 0 60px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: center; }
+.hero h1 { font-size: 76px; line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+.hero h1 .accent { color: var(--accent); font-weight: 900; display: block; }
+.hero p { margin-top: 22px; font-size: 20px; color: var(--muted); max-width: 540px; }
+.cta { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 28px; border-radius: 14px;
+  background: var(--ink); color: #FFF; text-decoration: none;
+  font-weight: 600; font-size: 16px;
+  box-shadow: 0 12px 28px rgba(28,28,36,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(28,28,36,.3); }
+.btn.outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
+
+.phone-stage { position: relative; }
+.phone-stage img { width: 100%; max-width: 420px; display: block; margin: 0 auto;
+  filter: drop-shadow(0 30px 60px rgba(50,30,10,.25)); border-radius: 56px; }
+
+.section { padding: 80px 0; }
+.section h2 { font-size: 56px; line-height: 1.1; letter-spacing: -.015em; font-weight: 700; max-width: 740px; }
+.section h2 .accent { color: var(--accent); font-weight: 900; }
+.lede { font-size: 19px; color: var(--muted); max-width: 620px; margin-top: 20px; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+.card {
+  background: rgba(255,255,255,.7); border: 1px solid rgba(28,28,36,.08);
+  padding: 28px; border-radius: 24px; box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.card .icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: grid; place-items: center; margin-bottom: 16px;
+  font-size: 24px;
+}
+.card.t-orange .icon { background: rgba(240,113,47,.15); color: var(--accent); }
+.card.t-cyan .icon { background: rgba(50,180,200,.18); color: #2389a0; }
+.card.t-purple .icon { background: rgba(140,120,220,.18); color: #6a4fcf; }
+.card.t-green .icon { background: rgba(80,170,120,.18); color: #2e8e5a; }
+.card.t-pink .icon { background: rgba(240,120,180,.18); color: #c4438a; }
+.card.t-yellow .icon { background: rgba(240,200,80,.22); color: #b88a14; }
+.card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 15px; }
+
+.steps {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px;
+}
+.step {
+  padding: 28px; border-radius: 24px;
+  background: linear-gradient(160deg, #FFFFFF 0%, #FBF4E5 100%);
+  border: 1px solid rgba(28,28,36,.06);
+  position: relative;
+}
+.step .num {
+  width: 38px; height: 38px; border-radius: 999px;
+  background: var(--accent); color: #FFF; display: grid; place-items: center;
+  font-weight: 800; font-size: 16px; margin-bottom: 14px;
+}
+.step h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: 15px; }
+
+.shots { display: flex; gap: 24px; margin-top: 56px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; }
+.shots img { height: 580px; border-radius: 36px; box-shadow: var(--shadow); flex-shrink: 0; }
+
+.footer-cta {
+  background: linear-gradient(140deg, #1C1C24 0%, #2D1F12 60%, #4A2A0E 100%);
+  color: #FFF; padding: 100px 32px; border-radius: 36px;
+  margin: 60px 0; text-align: center; position: relative; overflow: hidden;
+}
+.footer-cta::before {
+  content: ''; position: absolute; top: -150px; left: -150px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,200,100,.30), transparent 60%);
+}
+.footer-cta h2 { font-size: 64px; line-height: 1.1; max-width: 780px; margin: 0 auto; position: relative; }
+.footer-cta h2 .accent { color: #FFB85C; font-weight: 900; }
+.footer-cta p { margin-top: 20px; opacity: .85; font-size: 19px; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; }
+.footer-cta .cta { justify-content: center; margin-top: 36px; position: relative; }
+.footer-cta .btn { background: #FFF; color: var(--ink); }
+.footer-cta .btn:hover { background: #FFE2B5; }
+
+footer { padding: 40px 0 60px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+footer a { color: var(--muted); text-decoration: none; margin-right: 18px; }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0; }
+  .hero h1 { font-size: 52px; }
+  .section h2, .footer-cta h2 { font-size: 40px; }
+  .grid-3, .steps { grid-template-columns: 1fr; }
+  nav { display: none; }
+  .shots img { height: 460px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="Wayk">
+    <span>Wayk</span>
+  </div>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#missions">Missions</a>
+    <a href="#screenshots">Screenshots</a>
+    <a href="#download">Download</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Wake up to a <span class="accent">real mission.</span></h1>
+    <p>Wayk replaces your alarm with a quick task — push-ups, a photo of the sky, a barcode scan, a math puzzle. Finish it, the alarm stops. Skip it, the alarm doesn't. No more snooze, no more excuses.</p>
+    <div class="cta">
+      <a class="btn" href="#download">📲 Download on the App Store</a>
+      <a class="btn outline" href="#how">See how it works</a>
+    </div>
+  </div>
+  <div class="phone-stage">
+    <img src="hero.png" alt="Wayk on iPhone">
+  </div>
+</section>
+
+<section class="section" id="how">
+  <h2>Three steps to <span class="accent">unbeatable mornings.</span></h2>
+  <p class="lede">Set it once. Wayk handles the rest — even if the phone is locked, on silent, or in another room.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Pick your mission</h3><p>Push-ups, sky photo, make-the-bed, walk, math, barcode, smile, memory, typing, squats — pick what matches your energy.</p></div>
+    <div class="step"><div class="num">2</div><h3>Set the alarm, sleep</h3><p>Schedule a one-time wake or repeating days. Smart Wake (Pro) catches your lightest sleep stage so you rise refreshed.</p></div>
+    <div class="step"><div class="num">3</div><h3>Wake up, finish, win</h3><p>The alarm rings until you finish the mission — no swipe-to-dismiss, no snooze button. Build a streak you'll actually feel.</p></div>
+  </div>
+</section>
+
+<section class="section" id="missions">
+  <h2>12+ missions, <span class="accent">zero shortcuts.</span></h2>
+  <p class="lede">Every mission is a real task — not a tap, not a slider. Each one engages your body or brain enough to break the half-asleep autopilot.</p>
+  <div class="grid-3">
+    <div class="card t-orange"><div class="icon">💪</div><h3>Push-ups & Squats</h3><p>Motion-tracked reps. Half-rep doesn't count. Wakes you up the way coffee can't.</p></div>
+    <div class="card t-cyan"><div class="icon">📸</div><h3>Photo missions</h3><p>Snap the sky, your made bed, or a household object the app picks. AI-verified — no cheating.</p></div>
+    <div class="card t-purple"><div class="icon">🧮</div><h3>Math & Memory</h3><p>Solve fast equations or remember a pattern. Designed to require alertness, not a textbook.</p></div>
+    <div class="card t-green"><div class="icon">🌿</div><h3>Touch grass</h3><p>Walk to a different room. Step outside. The accelerometer knows if you actually moved.</p></div>
+    <div class="card t-pink"><div class="icon">😄</div><h3>Smile & Speak</h3><p>Camera-detected smile, a typed phrase, or read a quote out loud — gentle but undeniable.</p></div>
+    <div class="card t-yellow"><div class="icon">📦</div><h3>Barcode scan</h3><p>Set a target object — toothpaste, shampoo, the milk carton. Wakey time means kitchen time.</p></div>
+  </div>
+</section>
+
+<section class="section" id="screenshots">
+  <h2>A morning system, <span class="accent">not just an alarm.</span></h2>
+  <p class="lede">Streak calendars, badges, smart sounds, sleep insights — Wayk gives you reasons to keep showing up.</p>
+  <div class="shots">
+    <img src="shot-home.png" alt="Wayk home — alarm and streak">
+    <img src="shot-missions.png" alt="Choose a mission">
+    <img src="shot-setup.png" alt="Build your alarm">
+    <img src="shot-sounds.png" alt="Pick your sound">
+    <img src="shot-stats.png" alt="Streak and badges">
+  </div>
+</section>
+
+<section class="footer-cta" id="download">
+  <h2>Become a <span class="accent">morning person.</span></h2>
+  <p>Free to start, mission-based, no shortcuts. Available on iPhone and iPad.</p>
+  <div class="cta">
+    <a class="btn" href="https://apps.apple.com/app/id6762224307" target="_blank">📲 Download on the App Store</a>
+  </div>
+</section>
+
+<footer>
+  <div>© Wayk · Built for people who want to wake up</div>
+  <div>
+    <a href="https://mericdegirmencioglu.github.io/wayk-privacy-policy/">Privacy</a>
+    <a href="https://mericdegirmencioglu.github.io/wayk-terms-of-service/">Terms</a>
+    <a href="https://mericdegirmencioglu.github.io/wayk-contact-support/">Support</a>
+  </div>
+</footer>
+
+</div>
+
+</body>
+</html>
